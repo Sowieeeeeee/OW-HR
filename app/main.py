@@ -45,6 +45,9 @@ from app.overlay import Overlay
 from app.stt import Transcriber
 from app.api_client import APIClient
 
+# PR-04 新增
+from skill.composition_scorer import CompositionScorer
+
 
 # ── 应用常量 ────────────────────────────────────────────
 
@@ -93,6 +96,9 @@ class OWCounterPickApp:
 
         # STT 引擎（懒初始化，启动时验证）
         self._stt: Transcriber | None = None
+
+        # 阵容评分引擎（PR-04）
+        self._scorer: CompositionScorer | None = None
 
         # API 客户端（有 key 才初始化）
         self._api: APIClient | None = None
@@ -144,11 +150,11 @@ class OWCounterPickApp:
         # 清理旧录音
         AudioCapture.cleanup_old_recordings()
 
-        # 后台预热 STT 模型（不阻塞 UI）
+        # 后台预热 STT 模型 + 阵容评分器（不阻塞 UI）
         threading.Thread(target=self._warmup_stt, daemon=True).start()
 
     def _warmup_stt(self) -> None:
-        """后台预热 STT 模型。"""
+        """后台预热 STT 模型 + 阵容评分器。"""
         try:
             self._stt = Transcriber(
                 model_size=self._config.stt_model_size,
@@ -164,6 +170,14 @@ class OWCounterPickApp:
         except Exception as e:
             print(f"[WARN] STT 初始化失败: {e}")
             self._stt = None
+
+        # 初始化阵容评分器
+        try:
+            self._scorer = CompositionScorer()
+            print("[INFO] 阵容评分器就绪")
+        except Exception as e:
+            print(f"[WARN] 阵容评分器初始化失败: {e}")
+            self._scorer = None
 
     def _setup_tray(self) -> None:
         """创建系统托盘图标和右键菜单。"""
@@ -318,7 +332,15 @@ class OWCounterPickApp:
                 )
                 return
 
-            response = self._api.query(result.text)
+            # ── PR-04: 检测阵容分析请求 ──
+            composition_context = self._try_composition_analysis(result.text)
+
+            if composition_context:
+                # 阵容分析模式：预计算评分 + Claude 自然语言解释
+                response = self._api.query_with_context(result.text, composition_context)
+            else:
+                # 普通查询模式
+                response = self._api.query(result.text)
 
             if self._cancel_flag:
                 self._finish_processing()
@@ -346,6 +368,89 @@ class OWCounterPickApp:
         """重置处理状态。"""
         with self._process_lock:
             self._processing = False
+
+    def _try_composition_analysis(self, text: str) -> str | None:
+        """检测文本是否为阵容分析请求，如是则返回预计算上下文。
+
+        Returns:
+            格式化的评分上下文文本，或 None（非阵容请求）。
+        """
+        if self._scorer is None:
+            return None
+
+        # 解析文本中所有英雄
+        all_names = self._scorer.resolve_names(text.split())
+        # 也尝试整段匹配（中文无空格）
+        if len(all_names) < 3:
+            # 简单分词：逐字符滑动匹配
+            all_names = self._scorer.resolve_names(
+                [text[i:j] for i in range(len(text))
+                 for j in range(i+1, min(i+6, len(text)+1))]
+            )
+            all_names = list(dict.fromkeys(all_names))  # 去重保序
+
+        if len(all_names) < 3:
+            return None
+
+        # 检测阵容关键词
+        comp_keywords = ["阵容", "整容", "换人", "推荐", "分析", "怎么打", "帮我看看",
+                         "我方", "敌方", "对面", "我们", "他们",
+                         "换谁", "怎么换", "打不过", "被压"]
+        has_comp_kw = any(kw in text for kw in comp_keywords)
+
+        if not has_comp_kw and len(all_names) < 5:
+            return None  # 3-4 个英雄无阵容词 → 可能是闲聊提到英雄名
+
+        # 尝试区分我方/敌方
+        my_team, enemy_team = self._split_teams(text, all_names)
+
+        result = self._scorer.analyze(my_team, enemy_team)
+        context = self._scorer.format_for_prompt(result)
+
+        print(f"[INFO] 阵容分析: my={my_team} enemy={enemy_team} score={result.overall_score:.0f}")
+        return context
+
+    def _split_teams(self, text: str, hero_ids: list[str]) -> tuple[list[str], list[str]]:
+        """根据关键词区分我方和敌方阵容。"""
+        # 我方关键词
+        my_kw = ["我们", "我方", "己方", "自家"]
+        # 敌方关键词
+        enemy_kw = ["对面", "敌方", "对方", "他们", "打"]
+
+        my_idx = -1
+        enemy_idx = -1
+        for kw in my_kw:
+            idx = text.find(kw)
+            if idx >= 0:
+                my_idx = idx
+                break
+        for kw in enemy_kw:
+            idx = text.find(kw)
+            if idx >= 0:
+                enemy_idx = idx
+                break
+
+        if my_idx >= 0 and enemy_idx >= 0:
+            if my_idx < enemy_idx:
+                # "我们"在前面 → "我们"后面的属于我方
+                my_team = [h for h in hero_ids if text.find(h) > my_idx and (enemy_idx < 0 or text.find(h) < enemy_idx)]
+                enemy_team = [h for h in hero_ids if text.find(h) > enemy_idx]
+            else:
+                enemy_team = [h for h in hero_ids if text.find(h) > enemy_idx and text.find(h) < my_idx]
+                my_team = [h for h in hero_ids if text.find(h) > my_idx]
+        elif my_idx >= 0:
+            my_team = [h for h in hero_ids if text.find(h) > my_idx]
+            enemy_team = [h for h in hero_ids if text.find(h) < my_idx]
+        elif enemy_idx >= 0:
+            enemy_team = [h for h in hero_ids if text.find(h) > enemy_idx]
+            my_team = [h for h in hero_ids if text.find(h) < enemy_idx]
+        else:
+            # 无法区分 → 前一半是我方，后一半是敌方
+            mid = len(hero_ids) // 2
+            my_team = hero_ids[:mid]
+            enemy_team = hero_ids[mid:]
+
+        return my_team, enemy_team
 
     def _show_test_overlay(self) -> None:
         """手动触发测试浮窗（用于调试）。"""

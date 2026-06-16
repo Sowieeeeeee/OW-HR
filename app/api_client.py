@@ -130,6 +130,49 @@ class APIClient:
             timeout=self.timeout,
         )
 
+    def query_with_context(self, user_text: str, context: str) -> str:
+        """带上下文注入的查询（用于阵容分析等场景）。
+
+        Args:
+            user_text: STT 转写文本。
+            context: 预计算的评分/分析上下文（如 composition_scorer 输出）。
+
+        Returns:
+            Markdown 格式响应。
+        """
+        if not user_text or not user_text.strip():
+            raise ValueError("查询文本不能为空")
+
+        system_prompt = self._build_system_prompt()
+        client = self._get_client()
+
+        # 将预计算上下文注入到 user message 中
+        augmented_message = f"{context}\n\n用户输入: {user_text}\n\n请基于以上预分析数据和英雄数据，生成自然语言阵容分析报告。"
+
+        logger.info("API 查询（带上下文）: text=%r context_len=%d", user_text[:60], len(context))
+
+        try:
+            with client.messages.stream(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                temperature=self.temperature,
+                system=system_prompt,
+                messages=[{"role": "user", "content": augmented_message}],
+                timeout=self.timeout,
+            ) as stream:
+                response_text = stream.final_message.content[0].text
+
+            logger.info(
+                "API 响应: %d chars → %r",
+                len(response_text),
+                response_text[:80] + ("..." if len(response_text) > 80 else ""),
+            )
+            return response_text
+
+        except Exception as e:
+            logger.error("API 调用失败: %s", e, exc_info=True)
+            raise RuntimeError(_format_api_error(e)) from e
+
     def check_connection(self) -> bool:
         """验证 API key 是否有效（发送最小查询）。
 
