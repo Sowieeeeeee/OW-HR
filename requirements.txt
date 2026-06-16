@@ -1,0 +1,11 @@
+# PR-02 核心依赖 — 桌面浮窗 + 热键 + 录音
+PyQt5>=5.15
+keyboard>=0.13.5
+sounddevice>=0.4.6
+numpy>=1.24.0
+PyYAML>=6.0
+pywin32>=306
+
+# PR-03 STT + API — 语音识别 + Claude API
+faster-whisper>=1.0.0
+anthropic>=0.40.0

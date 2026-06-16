@@ -1,0 +1,397 @@
+{
+  "version": "2026.06.15",
+  "source": "基于 Dot Esports Overwatch counters chart (2026), Life.gg Overwatch 2 Counter Picks (Season 2, 2026), Blizzard 2026年4月补丁说明",
+
+  "counters": {
+    "dva": {
+      "name_cn": "D.Va",
+      "name_en": "D.Va",
+      "counters": ["widowmaker","hanzo","pharah","mei","soldier_76","moira"],
+      "countered_by": {"tank":["zarya","winston"],"damage":["symmetra","sojourn","bastion"],"support":["moira"]},
+      "counter_reason": {"zarya":"光束无视矩阵","winston":"电击穿透矩阵","symmetra":"光束无视矩阵","moira":"右键吸能无视矩阵"}
+    },
+    "winston": {
+      "name_cn": "温斯顿",
+      "name_en": "Winston",
+      "counters": ["genji","widowmaker","hanzo","mercy","ana","symmetra","lucio","sombra"],
+      "countered_by": {"tank":["zarya","roadhog"],"damage":["junkrat","pharah","bastion","reaper"],"support":["ana","brigitte"]},
+      "counter_reason": {"bastion":"坦克模式高爆发秒杀","reaper":"散弹克大体积","ana":"睡眠针+禁疗","brigitte":"盾击控"}
+    },
+    "reinhardt": {
+      "name_cn": "莱因哈特",
+      "name_en": "Reinhardt",
+      "counters": [],
+      "countered_by": {"tank":[],"damage":["sombra","cassidy","mei","junkrat","pharah","bastion"],"support":["zenyatta","ana"]},
+      "counter_reason": {"sombra":"黑客破盾","junkrat":"高爆裂破盾","pharah":"空中无视盾牌","zenyatta":"乱珠加速击杀"}
+    },
+    "zarya": {
+      "name_cn": "查莉娅",
+      "name_en": "Zarya",
+      "counters": ["genji","dva","reaper"],
+      "countered_by": {"tank":["dva", "zarya"],"damage":["hanzo","widowmaker","cassidy","tracer"],"support":["zenyatta"]},
+      "counter_reason": {"hanzo":"高爆发秒杀","widowmaker":"远程爆头","tracer":"消耗逼泡泡","zenyatta":"乱珠破盾"}
+    },
+    "sigma": {
+      "name_cn": "西格玛",
+      "name_en": "Sigma",
+      "counters": [],
+      "countered_by": {"tank":["ramattra","roadhog"],"damage":["genji","tracer","sombra"],"support":["lucio"]},
+      "counter_reason": {"genji":"小体难命中投射物","tracer":"闪避躲慢弹","sombra":"黑客阻止放盾"}
+    },
+    "roadhog": {
+      "name_cn": "路霸",
+      "name_en": "Roadhog",
+      "counters": ["winston","sigma","ramattra"],
+      "countered_by": {"tank":["wrecking_ball"],"damage":["reaper","echo","junkrat"],"support":["ana"]},
+      "counter_reason": {"reaper":"散弹克大体积","echo":"高机动躲钩","ana":"禁疗废呼吸器"}
+    },
+    "orisa": {
+      "name_cn": "奥丽莎",
+      "name_en": "Orisa",
+      "counters": [],
+      "countered_by": {"tank":["zarya","dva"],"damage":["mei","echo"],"support":["moira"]},
+      "counter_reason": {"zarya":"光束无视旋转","mei":"冰墙+光束","dva":"矩阵吸收全火力"}
+    },
+    "junker_queen": {
+      "name_cn": "渣客女王",
+      "name_en": "Junker Queen",
+      "counters": [],
+      "countered_by": {"tank":["wrecking_ball"],"damage":["widowmaker","soldier_76","hanzo"],"support":["ana","lucio","kiriko"]},
+      "counter_reason": {"wrecking_ball":"自回血抵消流血","lucio":"加速抵消流血","kiriko":"铃铛解流血+大招","widowmaker":"远程针对脆坦"}
+    },
+    "ramattra": {
+      "name_cn": "拉玛刹",
+      "name_en": "Ramattra",
+      "counters": ["sigma"],
+      "countered_by": {"tank":["roadhog"],"damage":["reaper","tracer","pharah","genji","cassidy"],"support":["kiriko","zenyatta"]},
+      "counter_reason": {"roadhog":"钩子拉出","tracer":"绕后躲近战","zenyatta":"大招对抗大招"}
+    },
+    "wrecking_ball": {
+      "name_cn": "破坏球",
+      "name_en": "Wrecking Ball",
+      "counters": [],
+      "countered_by": {"tank":["roadhog","doomfist"],"damage":["mei","sombra"],"support":["ana","brigitte"]},
+      "counter_reason": {"sombra":"黑客打断机动","mei":"冰冻减速","roadhog":"钩子中断技能","ana":"睡眠针"}
+    },
+    "doomfist": {
+      "name_cn": "末日铁拳",
+      "name_en": "Doomfist",
+      "counters": ["mauga"],
+      "countered_by": {"tank":["orisa"],"damage":["sombra","tracer","bastion","genji"],"support":["ana","brigitte"]},
+      "counter_reason": {"sombra":"黑客废技能","ana":"睡眠针","brigitte":"盾击干扰"}
+    },
+    "hazard": {
+      "name_cn": "骇灾",
+      "name_en": "Hazard",
+      "counters": [],
+      "countered_by": {"tank":["reinhardt","zarya"],"damage":["sombra","widowmaker","hanzo","soldier_76"],"support":["ana","zenyatta"]},
+      "counter_reason": {"reinhardt":"近战对拼","widowmaker/hanzo":"远程狙击","ana":"禁疗","zenyatta":"乱珠"}
+    },
+    "mauga": {
+      "name_cn": "毛加",
+      "name_en": "Mauga",
+      "counters": ["winston","sojourn"],
+      "countered_by": {"tank":["doomfist","wrecking_ball","mauga"],"damage":["sombra","reaper","widowmaker"],"support":["zenyatta","kiriko"]},
+      "counter_reason": {"sombra":"黑客中断射击链","zenyatta":"乱珠+反坦","kiriko":"高机动躲避"}
+    },
+    "genji": {
+      "name_cn": "源氏",
+      "name_en": "Genji",
+      "counters": ["widowmaker","bastion","ashe","soldier_76","hanzo","zenyatta"],
+      "countered_by": {"tank":["winston","zarya"],"damage":["symmetra","mei"],"support":["moira","ana"]},
+      "counter_reason": {"winston":"电击不可反弹","symmetra":"光束不可反弹","moira":"吸不可反弹","mei":"冰冻减速"}
+    },
+    "tracer": {
+      "name_cn": "猎空",
+      "name_en": "Tracer",
+      "counters": ["widowmaker","ashe","ana","zenyatta","kiriko"],
+      "countered_by": {"tank":["winston","mauga"],"damage":["symmetra","torbjorn","mei"],"support":["brigitte","moira"]},
+      "counter_reason": {"symmetra":"自动锁定","torbjorn":"炮台自动瞄准","brigitte":"近战控制","moira":"吸自动追踪"}
+    },
+    "pharah": {
+      "name_cn": "法老之鹰",
+      "name_en": "Pharah",
+      "counters": ["junkrat","reaper","mei","brigitte","symmetra"],
+      "countered_by": {"tank":["dva","roadhog","mauga"],"damage":["soldier_76","cassidy","ashe","widowmaker","hanzo"],"support":["baptiste"]},
+      "counter_reason": {"soldier_76":"hitscan打飞机","widowmaker":"一枪爆头","dva":"矩阵吃导弹","baptiste":"hitscan辅助"}
+    },
+    "reaper": {
+      "name_cn": "死神",
+      "name_en": "Reaper",
+      "counters": ["winston","roadhog","ramattra","mauga"],
+      "countered_by": {"tank":["zarya","dva"],"damage":["pharah","echo","junkrat","widowmaker","cassidy"],"support":["ana"]},
+      "counter_reason": {"pharah":"空中无敌","widowmaker":"远程狙击","ana":"睡眠针打断大招"}
+    },
+    "widowmaker": {
+      "name_cn": "黑百合",
+      "name_en": "Widowmaker",
+      "counters": ["ashe","hanzo","zenyatta","soldier_76"],
+      "countered_by": {"tank":["dva","winston"],"damage":["genji","tracer","sombra"],"support":["zenyatta"]},
+      "counter_reason": {"genji":"绕后+反弹","tracer":"闪现近身","sombra":"隐身绕后","dva":"飞脸"}
+    },
+    "soldier_76": {
+      "name_cn": "士兵76",
+      "name_en": "Soldier: 76",
+      "counters": ["pharah","echo","mercy","lucio"],
+      "countered_by": {"tank":["roadhog","winston"],"damage":["widowmaker","ashe","genji","cassidy","junkrat"],"support":["ana","lucio"]},
+      "counter_reason": {"widowmaker":"远程优势","genji":"反弹目镜","roadhog":"钩子","ana":"禁疗"}
+    },
+    "hanzo": {
+      "name_cn": "半藏",
+      "name_en": "Hanzo",
+      "counters": ["torbjorn","bastion","zarya"],
+      "countered_by": {"tank":["dva","wrecking_ball"],"damage":["widowmaker","genji","tracer"],"support":["lucio"]},
+      "counter_reason": {"widowmaker":"hitscan优势","genji":"反弹箭","lucio":"高速移动"}
+    },
+    "cassidy": {
+      "name_cn": "卡西迪",
+      "name_en": "Cassidy",
+      "counters": ["pharah","echo","tracer","lucio","baptiste"],
+      "countered_by": {"tank":["reinhardt","winston","sigma"],"damage":["genji"],"support":["ana"]},
+      "counter_reason": {"reinhardt":"盾挡大招","genji":"反弹大招","ana":"睡眠打断"}
+    },
+    "junkrat": {
+      "name_cn": "狂鼠",
+      "name_en": "Junkrat",
+      "counters": ["reinhardt","winston","brigitte","symmetra","torbjorn"],
+      "countered_by": {"tank":["zarya","wrecking_ball","dva"],"damage":["cassidy","soldier_76","pharah","echo"],"support":["lucio","brigitte","lifeweaver","baptiste"]},
+      "counter_reason": {"cassidy":"快射速克慢弹","pharah":"空中躲避","zarya":"蓄能来源"}
+    },
+    "mei": {
+      "name_cn": "美",
+      "name_en": "Mei",
+      "counters": ["genji","tracer","wrecking_ball","reinhardt","dva"],
+      "countered_by": {"tank":["dva","winston"],"damage":["sombra","pharah","echo","hanzo"],"support":["kiriko","ana"]},
+      "counter_reason": {"sombra":"黑客破冰","pharah":"飞越冰墙","kiriko":"铃铛解冰冻"}
+    },
+    "ashe": {
+      "name_cn": "艾什",
+      "name_en": "Ashe",
+      "counters": ["pharah","echo","lucio"],
+      "countered_by": {"tank":["zarya","dva","winston"],"damage":["genji","tracer","widowmaker"],"support":["ana","kiriko"]},
+      "counter_reason": {"genji":"贴身难打","widowmaker":"狙击对拼","zarya":"泡泡吸雷管","kiriko":"铃铛解燃烧"}
+    },
+    "bastion": {
+      "name_cn": "堡垒",
+      "name_en": "Bastion",
+      "counters": ["winston","ramattra","dva"],
+      "countered_by": {"tank":["zarya","orisa","sigma"],"damage":["junkrat","pharah","genji","tracer","hanzo"],"support":["ana"]},
+      "counter_reason": {"genji":"绕后+反弹","hanzo":"远程爆头","ana":"睡眠针打断"}
+    },
+    "symmetra": {
+      "name_cn": "秩序之光",
+      "name_en": "Symmetra",
+      "counters": ["dva","genji","tracer","lucio"],
+      "countered_by": {"tank":["winston","mauga","zarya"],"damage":["pharah","junkrat","echo"],"support":[]},
+      "counter_reason": {"pharah":"远程轰炸","junkrat":"范围清炮台","winston":"电击清炮台"}
+    },
+    "torbjorn": {
+      "name_cn": "托比昂",
+      "name_en": "Torbjörn",
+      "counters": ["tracer","genji","lucio"],
+      "countered_by": {"tank":["dva","winston"],"damage":["junkrat","ashe","hanzo"],"support":[]},
+      "counter_reason": {"junkrat":"范围炸炮台","dva":"飞脸"}
+    },
+    "sombra": {
+      "name_cn": "黑影",
+      "name_en": "Sombra",
+      "counters": ["doomfist","wrecking_ball","dva","hazard","reinhardt","mauga","sigma"],
+      "countered_by": {"tank":[],"damage":["pharah","junkrat","hanzo","mei","soldier_76"],"support":["kiriko","ana"]},
+      "counter_reason": {"pharah":"范围炸出隐身","junkrat":"范围炸出隐身","hanzo":"音波箭探测","kiriko":"铃铛解黑"}
+    },
+    "sojourn": {
+      "name_cn": "索杰恩",
+      "name_en": "Sojourn",
+      "counters": ["dva"],
+      "countered_by": {"tank":["winston","mauga"],"damage":["genji","tracer"],"support":["lucio","kiriko"]},
+      "counter_reason": {"genji":"高速躲右键","tracer":"闪现躲蓄力","lucio":"加速+小体"}
+    },
+    "echo": {
+      "name_cn": "回声",
+      "name_en": "Echo",
+      "counters": ["reinhardt","roadhog","bastion","reaper","moira"],
+      "countered_by": {"tank":["winston","zarya","dva"],"damage":["ashe","cassidy","soldier_76","widowmaker"],"support":[]},
+      "counter_reason": {"ashe/cassidy":"hitscan克飞行","widowmaker":"一枪爆头","zarya":"泡泡吸收"}
+    },
+    "freja": {
+      "name_cn": "弗雷亚",
+      "name_en": "Freja",
+      "counters": [],
+      "countered_by": {"tank":["dva"],"damage":["widowmaker","cassidy","soldier_76","tracer","genji"],"support":["ana"]},
+      "counter_reason": {"dva":"矩阵吃弩箭","tracer":"高机动躲避"}
+    },
+    "venture": {
+      "name_cn": "探险家",
+      "name_en": "Venture",
+      "counters": [],
+      "countered_by": {"tank":["reinhardt","sigma","zarya","dva"],"damage":["pharah","soldier_76","mei","widowmaker","hanzo"],"support":["ana","zenyatta"]},
+      "counter_reason": {"pharah":"空中安全输出","widowmaker":"远程针对短手","reinhardt/sigma":"盾挡掘地"}
+    },
+    "sierra": {
+      "name_cn": "塞拉",
+      "name_en": "Sierra",
+      "counters": [],
+      "countered_by": {"tank":["dva","winston","sigma"],"damage":["genji","tracer","sombra"],"support":["kiriko","lucio","ana"]},
+      "counter_reason": {"genji/tracer":"高机动躲追踪弹","dva":"矩阵吃导弹","sombra":"黑客中断无人机","kiriko":"铃铛解debuff"}
+    },
+    "shion": {
+      "name_cn": "诗音",
+      "name_en": "Shion",
+      "coming_soon": true,
+      "release_date": "2026-06-16",
+      "counters": [],
+      "countered_by": {"tank":[],"damage":[],"support":[]},
+      "counter_reason": {}
+    },
+    "ana": {
+      "name_cn": "安娜",
+      "name_en": "Ana",
+      "counters": ["roadhog","winston","reaper","genji","mauga","orisa"],
+      "countered_by": {"tank":["winston","ramattra","dva"],"damage":["echo","pharah","tracer","sombra","genji"],"support":["kiriko"]},
+      "counter_reason": {"winston":"跳后排","genji":"反弹睡眠针","kiriko":"铃铛解禁疗","tracer":"闪现近身"}
+    },
+    "kiriko": {
+      "name_cn": "雾子",
+      "name_en": "Kiriko",
+      "counters": ["ana","mei","junker_queen","ramattra","orisa"],
+      "countered_by": {"tank":["roadhog","winston","dva"],"damage":["tracer","sombra","genji","mei"],"support":[]},
+      "counter_reason": {"tracer":"高爆发秒辅助","sombra":"黑客阻止瞬移","roadhog":"钩子秒"}
+    },
+    "lucio": {
+      "name_cn": "卢西奥",
+      "name_en": "Lúcio",
+      "counters": ["junker_queen"],
+      "countered_by": {"tank":["winston","roadhog"],"damage":["soldier_76","cassidy","symmetra","torbjorn","mei"],"support":["moira"]},
+      "counter_reason": {"soldier_76":"hitscan追踪","symmetra":"自动锁定","moira":"吸自动追踪"}
+    },
+    "mercy": {
+      "name_cn": "天使",
+      "name_en": "Mercy",
+      "counters": [],
+      "countered_by": {"tank":["winston","roadhog","dva"],"damage":["echo","cassidy","widowmaker","genji","tracer","soldier_76"],"support":[]},
+      "counter_reason": {"widowmaker":"狙击飞目标","soldier_76":"hitscan打飞","winston":"跳后排"}
+    },
+    "moira": {
+      "name_cn": "莫伊拉",
+      "name_en": "Moira",
+      "counters": ["genji","tracer","lucio","dva"],
+      "countered_by": {"tank":["roadhog","zarya","dva"],"damage":["echo","pharah","widowmaker","junkrat","mei","ashe"],"support":["ana"]},
+      "counter_reason": {"pharah":"远程够不到","widowmaker":"爆头","ana":"睡眠打断大招"}
+    },
+    "baptiste": {
+      "name_cn": "巴蒂斯特",
+      "name_en": "Baptiste",
+      "counters": ["pharah"],
+      "countered_by": {"tank":[],"damage":["cassidy","ashe","mei","soldier_76"],"support":["lucio"]},
+      "counter_reason": {"cassidy":"hitscan中距离","mei":"冰墙隔队友","lucio":"推离矩阵/锁血"}
+    },
+    "brigitte": {
+      "name_cn": "布里吉塔",
+      "name_en": "Brigitte",
+      "counters": ["tracer","doomfist","winston","genji","wrecking_ball"],
+      "countered_by": {"tank":["reinhardt","roadhog"],"damage":["pharah","echo","junkrat"],"support":[]},
+      "counter_reason": {"pharah":"空中安全","echo":"空中输出","junkrat":"破盾"}
+    },
+    "illari": {
+      "name_cn": "伊拉锐",
+      "name_en": "Illari",
+      "counters": [],
+      "countered_by": {"tank":["orisa","zarya","dva"],"damage":["cassidy","ashe","widowmaker"],"support":["baptiste","lifeweaver","lucio"]},
+      "counter_reason": {"cassidy/ashe":"hitscan中距离","widowmaker":"远程狙击"}
+    },
+    "juno": {
+      "name_cn": "朱诺",
+      "name_en": "Juno",
+      "counters": [],
+      "countered_by": {"tank":["dva","winston","reinhardt"],"damage":["sombra","soldier_76","widowmaker"],"support":["lucio","ana"]},
+      "counter_reason": {"sombra":"黑客废机动","dva/winston":"贴脸追","lucio":"加速对拼"}
+    },
+    "lifeweaver": {
+      "name_cn": "生命之梭",
+      "name_en": "Lifeweaver",
+      "counters": [],
+      "countered_by": {"tank":[],"damage":["sombra","soldier_76","tracer"],"support":["lucio"]},
+      "counter_reason": {"sombra":"黑客废平台+拉人","soldier_76":"远程破平台","lucio":"推离队友"}
+    },
+    "wuyang": {
+      "name_cn": "武阳",
+      "name_en": "Wuyang",
+      "counters": [],
+      "countered_by": {"tank":["dva","winston"],"damage":["genji","junkrat","reaper","freja","venture"],"support":["ana"]},
+      "counter_reason": {"genji/venture":"高机动追","ana":"远程狙击","dva":"飞脸"}
+    },
+    "zenyatta": {
+      "name_cn": "禅雅塔",
+      "name_en": "Zenyatta",
+      "counters": ["reinhardt","roadhog","orisa","widowmaker"],
+      "countered_by": {"tank":["dva","zarya"],"damage":["junkrat","pharah","cassidy","widowmaker","ashe","hanzo","tracer","genji"],"support":["kiriko"]},
+      "counter_reason": {"junkrat":"范围炸","widowmaker":"一枪爆头","tracer":"近身秒","kiriko":"高机动躲"}
+    },
+    "domina": {
+      "name_cn": "金驭",
+      "name_en": "Domina",
+      "counters": ["winston","tracer","genji","wrecking_ball","doomfist"],
+      "countered_by": {"tank":["reinhardt","ramattra"],"damage":[],"support":[]},
+      "counter_reason": {"reinhardt":"近身压制","ramattra":"穿盾拳无视防御"}
+    },
+    "vendetta": {
+      "name_cn": "斩仇",
+      "name_en": "VENDETTA",
+      "counters": ["reinhardt","roadhog","zarya","mauga"],
+      "countered_by": {"tank":[],"damage":["pharah","echo"],"support":[]},
+      "counter_reason": {"pharah":"空中安全输出","echo":"飞行轰炸"}
+    },
+    "anran": {
+      "name_cn": "安燃",
+      "name_en": "Anran",
+      "counters": ["reinhardt","roadhog","zarya"],
+      "countered_by": {"tank":[],"damage":["pharah","echo"],"support":[]},
+      "counter_reason": {"pharah":"空中安全输出","echo":"飞行轰炸"}
+    },
+    "emrey": {
+      "name_cn": "埃姆雷",
+      "name_en": "Emrey",
+      "counters": ["pharah","echo","mercy","lucio"],
+      "countered_by": {"tank":["roadhog","winston"],"damage":["widowmaker","ashe","genji","cassidy","junkrat"],"support":["ana","lucio"]},
+      "counter_reason": {"widowmaker":"远程优势","genji":"反弹目镜","roadhog":"钩子","ana":"禁疗"}
+    },
+    "mizuki": {
+      "name_cn": "瑞稀",
+      "name_en": "Mizuki",
+      "counters": ["tracer","doomfist","winston","genji","wrecking_ball"],
+      "countered_by": {"tank":["reinhardt","roadhog"],"damage":["pharah","echo","junkrat"],"support":[]},
+      "counter_reason": {"pharah":"空中安全","echo":"空中输出","junkrat":"破盾"}
+    },
+    "jetpack_cat": {
+      "name_cn": "飞天猫",
+      "name_en": "Jetpack Cat",
+      "counters": ["reinhardt","roadhog","zarya","mauga","junker_queen","ramattra"],
+      "countered_by": {"tank":[],"damage":["widowmaker","ashe","cassidy","soldier_76"],"support":[]},
+      "counter_reason": {"widowmaker":"远程狙击","ashe":"hitscan中距离","cassidy":"hitscan点杀","soldier_76":"持续hitscan输出"}
+    }
+  },
+
+  "system_counters": {
+    "description": "三大阵容体系的克制关系",
+    "systems": {
+      "dive": {
+        "name_cn": "放狗",
+        "counters": ["poke"],
+        "countered_by": ["brawl"],
+        "description": "Dive（放狗）利用高机动集火秒人，克制Poke消耗阵，但被Brawl硬碰硬克制"
+      },
+      "brawl": {
+        "name_cn": "地推/肉搏",
+        "counters": ["dive"],
+        "countered_by": ["poke"],
+        "description": "Brawl（地推）近距离抱团硬碰硬，克制Dive放狗，但被Poke远程消耗克制"
+      },
+      "poke": {
+        "name_cn": "消耗/长枪",
+        "counters": ["brawl"],
+        "countered_by": ["dive"],
+        "description": "Poke（消耗）利用长视野和远程火力消耗，克制Brawl地推，但被Dive切入克制"
+      }
+    }
+  }
+}

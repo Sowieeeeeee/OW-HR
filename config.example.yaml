@@ -1,0 +1,65 @@
+# OW Counter Pick — 用户配置
+# 复制为 config.yaml 并修改
+
+# ── 全局 PTT 热键 ──────────────────────────────────────
+# keyboard 库标识符。常用值:
+#   "2"             — 数字2键（默认，游戏中按2说话）
+#   "xbutton1"      — 鼠标侧键1
+#   "xbutton2"      — 鼠标侧键2
+#   "ctrl+shift+x"  — 组合键
+#   "f8"            — 功能键
+hotkey: "2"
+
+# ── 音频设置 ───────────────────────────────────────────
+# 音频输入设备 ID；null = 系统默认麦克风
+# 运行 py -c "import sounddevice; print(sounddevice.query_devices())" 查看设备列表
+audio_device_id: null
+
+# 采样率，Whisper 推荐 16000，勿改
+sample_rate: 16000
+
+# ── 浮窗设置 ───────────────────────────────────────────
+# 浮窗初始位置（屏幕坐标）；null = 自动放置在右上角
+overlay_position_x: null
+overlay_position_y: null
+
+# 浮窗背景不透明度: 0.0 (全透明) ~ 1.0 (不透明)
+overlay_opacity: 0.85
+
+# 结果展示 N 秒后自动淡出消失
+auto_hide_seconds: 6
+
+# ── STT 语音转文字 ─────────────────────────────────────
+# 模型大小: tiny / base / small / medium / large-v3
+# small 推荐：速度快 (~0.3s/段)，中文准确率好，内存 ~1.8GB
+stt_model_size: "small"
+
+# 推理设备: auto / cpu / cuda
+# auto = 有 GPU 自动用 CUDA
+stt_device: "auto"
+
+# 计算精度: auto / int8 / float16
+# auto = GPU → float16, CPU → int8（量化加速）
+stt_compute_type: "auto"
+
+# 误触发保护：低于此置信度丢弃（0.0 ~ 1.0）
+stt_confidence_threshold: 0.7
+
+# 误触发保护：低于此字符数丢弃
+stt_min_text_length: 2
+
+# ── Anthropic Claude API ───────────────────────────────
+# 必填！从 https://console.anthropic.com/ 获取
+anthropic_api_key: ""
+
+# 模型 ID: claude-sonnet-4-6 / claude-haiku-4-5 / claude-opus-4-8
+api_model: "claude-sonnet-4-6"
+
+# 最大输出 token 数
+api_max_tokens: 1024
+
+# 回答温度：0.0（确定性）~ 1.0（创造性）
+api_temperature: 0.3
+
+# 请求超时（秒）
+api_timeout: 15

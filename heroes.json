@@ -1,0 +1,67 @@
+{
+  "version": "2026.06.15",
+  "season": 2,
+  "game": "Overwatch (formerly Overwatch 2)",
+  "note": "数据基于2026年6月15日版本。Season 2 Reign of Talon。新增英雄Sierra已上线；Shion将于6月16日Season 3上线。参考来源：Dot Esports counters chart, Life.gg counter picks, Blizzard 官方补丁。",
+  
+  "heroes": {
+    "tank": [
+      {"id": "dva",           "name_cn": "D.Va",        "name_en": "D.Va",       "system": ["dive"],       "difficulty": 2},
+      {"id": "doomfist",      "name_cn": "末日铁拳",    "name_en": "Doomfist",    "system": ["dive"],       "difficulty": 3},
+      {"id": "hazard",        "name_cn": "哈扎德",      "name_en": "Hazard",      "system": ["brawl","dive"], "difficulty": 2},
+      {"id": "junker_queen",  "name_cn": "渣客女王",    "name_en": "Junker Queen","system": ["brawl"],     "difficulty": 2},
+      {"id": "mauga",         "name_cn": "毛加",        "name_en": "Mauga",       "system": ["brawl"],      "difficulty": 2},
+      {"id": "orisa",         "name_cn": "奥丽莎",      "name_en": "Orisa",       "system": ["poke"],       "difficulty": 1},
+      {"id": "ramattra",      "name_cn": "拉玛刹",      "name_en": "Ramattra",    "system": ["poke","brawl"],"difficulty": 3},
+      {"id": "reinhardt",     "name_cn": "莱因哈特",    "name_en": "Reinhardt",   "system": ["brawl"],      "difficulty": 1},
+      {"id": "roadhog",       "name_cn": "路霸",        "name_en": "Roadhog",     "system": ["brawl"],      "difficulty": 1},
+      {"id": "sigma",         "name_cn": "西格玛",      "name_en": "Sigma",       "system": ["poke"],       "difficulty": 3},
+      {"id": "winston",       "name_cn": "温斯顿",      "name_en": "Winston",     "system": ["dive"],       "difficulty": 2},
+      {"id": "wrecking_ball", "name_cn": "破坏球",      "name_en": "Wrecking Ball","system": ["dive"],      "difficulty": 3},
+      {"id": "zarya",         "name_cn": "查莉娅",      "name_en": "Zarya",       "system": ["brawl"],      "difficulty": 2},
+      {"id": "domina",        "name_cn": "金驭",        "name_en": "Domina",      "system": ["poke"],       "difficulty": 3}
+    ],
+    "damage": [
+      {"id": "ashe",          "name_cn": "艾什",        "name_en": "Ashe",        "system": ["poke"],       "difficulty": 2},
+      {"id": "bastion",       "name_cn": "堡垒",        "name_en": "Bastion",     "system": ["poke"],       "difficulty": 1},
+      {"id": "cassidy",       "name_cn": "卡西迪",      "name_en": "Cassidy",     "system": ["poke"],       "difficulty": 2},
+      {"id": "echo",          "name_cn": "回声",        "name_en": "Echo",        "system": ["dive"],       "difficulty": 3},
+      {"id": "freja",         "name_cn": "弗雷亚",      "name_en": "Freja",       "system": ["poke","dive"],"difficulty": 3},
+      {"id": "genji",         "name_cn": "源氏",        "name_en": "Genji",       "system": ["dive"],       "difficulty": 3},
+      {"id": "hanzo",         "name_cn": "半藏",        "name_en": "Hanzo",       "system": ["poke"],       "difficulty": 3},
+      {"id": "junkrat",       "name_cn": "狂鼠",        "name_en": "Junkrat",     "system": ["poke"],       "difficulty": 1},
+      {"id": "mei",           "name_cn": "美",          "name_en": "Mei",         "system": ["brawl"],      "difficulty": 2},
+      {"id": "pharah",        "name_cn": "法老之鹰",    "name_en": "Pharah",      "system": ["dive"],       "difficulty": 2},
+      {"id": "reaper",        "name_cn": "死神",        "name_en": "Reaper",      "system": ["brawl"],      "difficulty": 1},
+      {"id": "sierra",        "name_cn": "塞拉",        "name_en": "Sierra",      "system": ["poke"],       "difficulty": 3},
+      {"id": "shion",         "name_cn": "诗音",        "name_en": "Shion",       "system": ["dive"],       "difficulty": 3, "coming_soon": true, "release_date": "2026-06-16"},
+      {"id": "sojourn",       "name_cn": "索杰恩",      "name_en": "Sojourn",     "system": ["poke","dive"],"difficulty": 3},
+      {"id": "soldier_76",    "name_cn": "士兵76",      "name_en": "Soldier: 76", "system": ["poke"],       "difficulty": 1},
+      {"id": "sombra",        "name_cn": "黑影",        "name_en": "Sombra",      "system": ["dive"],       "difficulty": 3},
+      {"id": "symmetra",      "name_cn": "秩序之光",    "name_en": "Symmetra",    "system": ["brawl"],      "difficulty": 2},
+      {"id": "torbjorn",      "name_cn": "托比昂",      "name_en": "Torbjörn",    "system": ["poke"],       "difficulty": 1},
+      {"id": "tracer",        "name_cn": "猎空",        "name_en": "Tracer",      "system": ["dive"],       "difficulty": 3},
+      {"id": "venture",       "name_cn": "探险家",      "name_en": "Venture",     "system": ["brawl","dive"],"difficulty": 2},
+      {"id": "widowmaker",    "name_cn": "黑百合",      "name_en": "Widowmaker",  "system": ["poke"],       "difficulty": 3},
+      {"id": "vendetta",      "name_cn": "斩仇",        "name_en": "VENDETTA",    "system": ["brawl"],      "difficulty": 2},
+      {"id": "anran",         "name_cn": "安燃",        "name_en": "Anran",       "system": ["brawl"],      "difficulty": 2},
+      {"id": "emrey",         "name_cn": "埃姆雷",      "name_en": "Emrey",       "system": ["poke"],       "difficulty": 1}
+    ],
+    "support": [
+      {"id": "ana",           "name_cn": "安娜",        "name_en": "Ana",         "system": ["poke"],       "difficulty": 3},
+      {"id": "baptiste",      "name_cn": "巴蒂斯特",    "name_en": "Baptiste",    "system": ["poke"],       "difficulty": 2},
+      {"id": "brigitte",      "name_cn": "布里吉塔",    "name_en": "Brigitte",    "system": ["brawl"],      "difficulty": 2},
+      {"id": "illari",        "name_cn": "伊拉锐",      "name_en": "Illari",      "system": ["poke"],       "difficulty": 2},
+      {"id": "juno",          "name_cn": "朱诺",        "name_en": "Juno",        "system": ["dive"],       "difficulty": 2},
+      {"id": "kiriko",        "name_cn": "雾子",        "name_en": "Kiriko",      "system": ["dive"],       "difficulty": 3},
+      {"id": "lifeweaver",    "name_cn": "生命之梭",    "name_en": "Lifeweaver",  "system": ["poke"],       "difficulty": 2},
+      {"id": "lucio",         "name_cn": "卢西奥",      "name_en": "Lúcio",       "system": ["dive","brawl"],"difficulty": 2},
+      {"id": "mercy",         "name_cn": "天使",        "name_en": "Mercy",       "system": ["dive","poke"],"difficulty": 1},
+      {"id": "moira",         "name_cn": "莫伊拉",      "name_en": "Moira",       "system": ["brawl"],      "difficulty": 1},
+      {"id": "wuyang",        "name_cn": "武阳",        "name_en": "Wuyang",      "system": ["poke","dive"],"difficulty": 2},
+      {"id": "zenyatta",      "name_cn": "禅雅塔",      "name_en": "Zenyatta",    "system": ["poke"],       "difficulty": 2},
+      {"id": "mizuki",        "name_cn": "瑞稀",        "name_en": "Mizuki",      "system": ["brawl"],      "difficulty": 2},
+      {"id": "jetpack_cat",   "name_cn": "飞天猫",      "name_en": "Jetpack Cat", "system": ["dive"],       "difficulty": 3}
+    ]
+  }
+}

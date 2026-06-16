@@ -1,0 +1,229 @@
+{
+  "_description": "守望先锋英雄同义词映射表 — 用户输入（中文名/英文名/外号/拼音/简称）→ 标准 hero ID",
+  "_usage": "匹配时统一 lowercase + strip，标准 ID 自身也作为 key 存在",
+
+  "dva": "dva",
+  "d.va": "dva",
+  "蒂娃": "dva",
+  "d va": "dva",
+
+  "winston": "winston",
+  "猩猩": "winston",
+  "温斯顿": "winston",
+  "猴子": "winston",
+
+  "reinhardt": "reinhardt",
+  "rein": "reinhardt",
+  "莱因哈特": "reinhardt",
+  "大锤": "reinhardt",
+  "哈特": "reinhardt",
+
+  "zarya": "zarya",
+  "查莉娅": "zarya",
+  "查莉亚": "zarya",
+  "毛妹": "zarya",
+
+  "sigma": "sigma",
+  "西格玛": "sigma",
+  "大爷": "sigma",
+
+  "roadhog": "roadhog",
+  "hog": "roadhog",
+  "路霸": "roadhog",
+  "猪": "roadhog",
+  "钩子": "roadhog",
+
+  "orisa": "orisa",
+  "奥丽莎": "orisa",
+  "金色答辩": "orisa",
+
+  "junker_queen": "junker_queen",
+  "jq": "junker_queen",
+  "女王": "junker_queen",
+  "渣客女王": "junker_queen",
+  "junker queen": "junker_queen",
+
+  "ramattra": "ramattra",
+  "ram": "ramattra",
+  "拉玛刹": "ramattra",
+  "拉马": "ramattra",
+
+  "wrecking_ball": "wrecking_ball",
+  "ball": "wrecking_ball",
+  "球": "wrecking_ball",
+  "破坏球": "wrecking_ball",
+  "仓鼠": "wrecking_ball",
+  "hamster": "wrecking_ball",
+
+  "doomfist": "doomfist",
+  "doom": "doomfist",
+  "末日铁拳": "doomfist",
+  "铁拳": "doomfist",
+
+  "hazard": "hazard",
+  "骇灾": "hazard",
+
+  "mauga": "mauga",
+  "毛加": "mauga",
+
+  "genji": "genji",
+  "源氏": "genji",
+  "忍者": "genji",
+  "幼儿源": "genji",
+
+  "tracer": "tracer",
+  "猎空": "tracer",
+  "闪光": "tracer",
+
+  "pharah": "pharah",
+  "法老之鹰": "pharah",
+  "法拉": "pharah",
+  "法鸡": "pharah",
+
+  "reaper": "reaper",
+  "死神": "reaper",
+  "核桃": "reaper",
+
+  "widowmaker": "widowmaker",
+  "widow": "widowmaker",
+  "黑百合": "widowmaker",
+  "寡妇": "widowmaker",
+  "百合": "widowmaker",
+
+  "soldier_76": "soldier_76",
+  "76": "soldier_76",
+  "士兵76": "soldier_76",
+  "张雪峰": "soldier_76",
+
+  "hanzo": "hanzo",
+  "半藏": "hanzo",
+
+
+  "cassidy": "cassidy",
+  "卡西迪": "cassidy",
+  "麦克雷": "cassidy",
+  "牛仔": "cassidy",
+  "麦爹": "cassidy",
+
+  "junkrat": "junkrat",
+  "狂鼠": "junkrat",
+
+  "mei": "mei",
+  "美": "mei",
+  "小美": "mei",
+
+
+  "ashe": "ashe",
+  "艾什": "ashe",
+
+
+  "bastion": "bastion",
+  "堡垒": "bastion",
+
+
+  "symmetra": "symmetra",
+  "秩序之光": "symmetra",
+  "阿三": "symmetra",
+
+  "torbjorn": "torbjorn",
+
+  "托比昂": "torbjorn",
+  "托比": "torbjorn",
+
+
+  "sombra": "sombra",
+  "黑影": "sombra",
+
+  "sojourn": "sojourn",
+  "索杰恩": "sojourn",
+
+  "echo": "echo",
+  "回声": "echo",
+
+  "freja": "freja",
+  "弗雷亚": "freja",
+
+  "venture": "venture",
+  "探奇": "venture",
+
+
+  "sierra": "sierra",
+  "西拉": "sierra",
+
+  "shion": "shion",
+  "死怨": "shion",
+  "诗音": "shion",
+
+  "ana": "ana",
+  "安娜": "ana",
+  "娜娜": "ana",
+
+  "kiriko": "kiriko",
+  "雾子": "kiriko",
+
+
+  "lucio": "lucio",
+  "卢西奥": "lucio",
+  "dj": "lucio",
+
+  "mercy": "mercy",
+  "天使": "mercy",
+
+  "moira": "moira",
+  "莫伊拉": "moira",
+  "莫姨": "moira",
+
+  "baptiste": "baptiste",
+  "巴蒂斯特": "baptiste",
+  "巴蒂": "baptiste",
+
+  "brigitte": "brigitte",
+  "brig": "brigitte",
+  "布里吉塔": "brigitte",
+  "小锤": "brigitte",
+
+  "illari": "illari",
+  "伊拉锐": "illari",
+
+  "juno": "juno",
+  "朱诺": "juno",
+
+  "lifeweaver": "lifeweaver",
+  "lw": "lifeweaver",
+  "生命之梭": "lifeweaver",
+  "花男": "lifeweaver",
+
+  "wuyang": "wuyang",
+  "无漾": "wuyang",
+
+  "zenyatta": "zenyatta",
+  "禅雅塔": "zenyatta",
+  "和尚": "zenyatta",
+
+  "domina": "domina",
+  "金驭": "domina",
+  "Domina": "domina",
+
+  "vendetta": "vendetta",
+  "斩仇": "vendetta",
+  "VENDETTA": "vendetta",
+  "仇": "vendetta",
+
+  "anran": "anran",
+  "安燃": "anran",
+  "Anran": "anran",
+
+  "emrey": "emrey",
+  "埃姆雷": "emrey",
+  "Emrey": "emrey",
+
+  "mizuki": "mizuki",
+  "瑞稀": "mizuki",
+  "Mizuki": "mizuki",
+
+  "jetpack_cat": "jetpack_cat",
+  "飞天猫": "jetpack_cat",
+  "Jetpack Cat": "jetpack_cat",
+  "jetpack cat": "jetpack_cat",
+  "猫": "jetpack_cat"
+}

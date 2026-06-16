@@ -1,0 +1,94 @@
+{
+  "_description": "守望先锋地图列表 — 按游戏模式分类（Season 2, 2026）",
+  "_usage": "PR-02 阵容分析时作为地图因子参与评分",
+
+  "game_modes": {
+    "escort": {
+      "name_cn": "推车",
+      "name_en": "Escort",
+      "description": "攻击方护送运载目标到终点，防守方阻止",
+      "maps": [
+        { "id": "circuit_royal", "name_cn": "皇家赛道", "name_en": "Circuit Royal" },
+        { "id": "dorado", "name_cn": "多拉多", "name_en": "Dorado" },
+        { "id": "havana", "name_cn": "哈瓦那", "name_en": "Havana" },
+        { "id": "junkertown", "name_cn": "渣客镇", "name_en": "Junkertown" },
+        { "id": "new_queen_street", "name_cn": "新皇后街", "name_en": "New Queen Street" },
+        { "id": "route_66", "name_cn": "66号公路", "name_en": "Route 66" },
+        { "id": "shambali_monastery", "name_cn": "香巴里寺院", "name_en": "Shambali Monastery" },
+        { "id": "watchpoint_gibraltar", "name_cn": "直布罗陀", "name_en": "Watchpoint: Gibraltar" }
+      ]
+    },
+    "hybrid": {
+      "name_cn": "混合",
+      "name_en": "Hybrid",
+      "description": "先占点后推车",
+      "maps": [
+        { "id": "blizzard_world", "name_cn": "暴雪世界", "name_en": "Blizzard World" },
+        { "id": "eichenwalde", "name_cn": "艾兴瓦尔德", "name_en": "Eichenwalde" },
+        { "id": "hollywood", "name_cn": "好莱坞", "name_en": "Hollywood" },
+        { "id": "kings_row", "name_cn": "国王大道", "name_en": "King's Row" },
+        { "id": "numbani", "name_cn": "努巴尼", "name_en": "Numbani" }
+      ]
+    },
+    "control": {
+      "name_cn": "占点",
+      "name_en": "Control",
+      "description": "山丘之王，争夺单个目标点",
+      "maps": [
+        { "id": "ilios", "name_cn": "伊利奥斯", "name_en": "Ilios" },
+        { "id": "lijiang_tower", "name_cn": "漓江塔", "name_en": "Lijiang Tower" },
+        { "id": "nepal", "name_cn": "尼泊尔", "name_en": "Nepal" },
+        { "id": "oasis", "name_cn": "绿洲城", "name_en": "Oasis" },
+        { "id": "samoa", "name_cn": "萨摩亚", "name_en": "Samoa" }
+      ]
+    },
+    "push": {
+      "name_cn": "机动",
+      "name_en": "Push",
+      "description": "双方争夺机器人推动路障",
+      "maps": [
+        { "id": "colosseo", "name_cn": "罗马角斗场", "name_en": "Colosseo" },
+        { "id": "esperanca", "name_cn": "埃斯佩兰萨", "name_en": "Esperança" },
+        { "id": "toronto_new", "name_cn": "新多伦多", "name_en": "New Toronto" }
+      ]
+    },
+    "flashpoint": {
+      "name_cn": "闪点",
+      "name_en": "Flashpoint",
+      "description": "大地图多目标点争夺",
+      "maps": [
+        { "id": "new_junk_city", "name_cn": "新渣客城", "name_en": "New Junk City" },
+        { "id": "suravasa", "name_cn": "苏拉瓦萨", "name_en": "Suravasa" }
+      ]
+    },
+    "clash": {
+      "name_cn": "冲突",
+      "name_en": "Clash",
+      "description": "线性多目标点攻防",
+      "maps": [
+        { "id": "anubis_revisited", "name_cn": "阿努比斯重制", "name_en": "Anubis Revisited" },
+        { "id": "hanaoka", "name_cn": "花冈", "name_en": "Hanaoka" },
+        { "id": "throne_of_anubis", "name_cn": "阿努比斯王座", "name_en": "Throne of Anubis" }
+      ]
+    }
+  },
+
+  "map_factors": {
+    "_description": "地图对阵容选择的影响因子（PR-04 启用）",
+    "high_ground": {
+      "label": "高台",
+      "favors": ["poke", "dive"],
+      "maps": ["dorado", "watchpoint_gibraltar", "numbani", "hollywood", "route_66"]
+    },
+    "close_quarters": {
+      "label": "打架",
+      "favors": ["brawl"],
+      "maps": ["kings_row", "lijiang_tower", "ilios", "oasis", "samoa"]
+    },
+    "long_sightlines": {
+      "label": "长图",
+      "favors": ["poke"],
+      "maps": ["circuit_royal", "havana", "junkertown", "shambali_monastery"]
+    }
+  }
+}
