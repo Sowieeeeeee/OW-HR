@@ -63,6 +63,9 @@ class CompositionResult:
     my_team: list[str]              # 我方英雄 ID 列表
     enemy_team: list[str]           # 敌方英雄 ID 列表
 
+    # 角色分布
+    my_roles: dict[str, int] = field(default_factory=lambda: {"tank": 0, "damage": 0, "support": 0})
+
     # 体系分布
     my_systems: dict[str, int] = field(default_factory=dict)  # {dive: 3, brawl: 2}
     enemy_systems: dict[str, int] = field(default_factory=dict)
@@ -72,6 +75,10 @@ class CompositionResult:
     counter_score: float = 0.0       # 克制覆盖
     balance_score: float = 0.0       # 角色均衡
     overall_score: float = 0.0       # 综合分
+
+    # 合规性
+    is_valid_1_2_2: bool = False     # 是否符合 1-2-2 标准
+    balance_issues: list[str] = field(default_factory=list)  # 角色分布问题描述
 
     # 详细分析
     uncountered_enemies: list[str] = field(default_factory=list)  # 未被克制的敌方
@@ -129,15 +136,19 @@ class CompositionScorer:
         result.synergy_score = self._score_synergy(my_ids)
         result.system_analysis = self._analyze_systems(my_ids, enemy_ids)
 
-        # 3. 角色均衡评分
-        result.balance_score = self._score_balance(my_ids)
+        # 3. 角色均衡评分 + 合规检查
+        result.my_roles = self._count_roles(my_ids)
+        result.balance_score, result.is_valid_1_2_2, result.balance_issues = \
+            self._score_balance(my_ids)
 
         # 4. 克制覆盖评分（需要敌方阵容）
         if enemy_ids:
             result.counter_score = self._score_counter_coverage(my_ids, enemy_ids)
             result.uncountered_enemies = self._find_uncountered(my_ids, enemy_ids)
             result.unaddressed_threats = self._find_threats(my_ids, enemy_ids)
-            result.swap_recommendations = self._recommend_swaps(my_ids, enemy_ids)
+            result.swap_recommendations = self._recommend_swaps(
+                my_ids, enemy_ids, result.balance_issues, result.my_roles
+            )
 
         # 5. 综合评分
         result.overall_score = self._overall(result)
@@ -159,6 +170,15 @@ class CompositionScorer:
         lines.append(f"我方阵容: {', '.join(result.my_team)}")
         if result.enemy_team:
             lines.append(f"敌方阵容: {', '.join(result.enemy_team)}")
+
+        lines.append("")
+        lines.append(f"角色分布: 坦克 {result.my_roles['tank']}/1 | 输出 {result.my_roles['damage']}/2 | 支援 {result.my_roles['support']}/2")
+        if not result.is_valid_1_2_2:
+            lines.append("⚠️ 角色分布不符合标准 1-2-2（1坦克 2输出 2支援）！")
+            lines.append("  综合评分已应用合规惩罚（×0.65），请优先修复角色分布。")
+            if result.balance_issues:
+                for issue in result.balance_issues:
+                    lines.append(f"  • {issue}")
 
         lines.append("")
         lines.append(f"体系协同评分: {result.synergy_score:.0f}/100")
@@ -290,39 +310,61 @@ class CompositionScorer:
         else:
             return max(0.0, ratio * 100)
 
-    def _score_balance(self, hero_ids: list[str]) -> float:
-        """评分角色均衡（0-100）。
-
-        标准 OW 5v5: 1 坦克 + 2 输出 + 2 支援 = 100。
-        """
-        role_counts = {"tank": 0, "damage": 0, "support": 0}
+    def _count_roles(self, hero_ids: list[str]) -> dict[str, int]:
+        """统计角色分布。"""
+        counts = {"tank": 0, "damage": 0, "support": 0}
         for hid in hero_ids:
             hero = self._heroes.get(hid)
-            if hero and hero.role in role_counts:
-                role_counts[hero.role] += 1
+            if hero and hero.role in counts:
+                counts[hero.role] += 1
+        return counts
 
+    def _score_balance(self, hero_ids: list[str]) -> tuple[float, bool, list[str]]:
+        """评分角色均衡（0-100），严格按 1-2-2 标准。
+
+        OW 5v5 标准阵容: 1 坦克 + 2 输出 + 2 支援。
+        任何偏离都视为不合规。
+
+        Returns:
+            (score, is_valid, issues) — 分数 0-100, 是否合规, 问题列表。
+        """
+        role_counts = self._count_roles(hero_ids)
         t, d, s = role_counts["tank"], role_counts["damage"], role_counts["support"]
-
-        # 完美的 1-2-2
-        if t == 1 and d == 2 and s == 2:
-            return 100.0
-
-        # 偏差扣分
+        issues: list[str] = []
         score = 100.0
-        if t == 0:
-            score -= 40  # 没坦克是大问题
-        elif t > 2:
-            score -= 15 * (t - 2)
-        if d < 2:
-            score -= 15 * (2 - d)
-        elif d > 3:
-            score -= 10 * (d - 3)
-        if s < 2:
-            score -= 30  # 没双辅助也是大问题
-        elif s > 2:
-            score -= 10 * (s - 2)
+        is_valid = True
 
-        return max(0.0, score)
+        # 坦克: 必须是 1
+        if t == 0:
+            score -= 50
+            is_valid = False
+            issues.append(f"缺少坦克（当前 {t}，需要 1）")
+        elif t > 1:
+            score -= 25 * (t - 1)
+            is_valid = False
+            issues.append(f"坦克过多（当前 {t}，需要 1）")
+
+        # 输出: 必须是 2
+        if d < 2:
+            score -= 25 * (2 - d)
+            is_valid = False
+            issues.append(f"输出不足（当前 {d}，需要 2）")
+        elif d > 2:
+            score -= 20 * (d - 2)
+            is_valid = False
+            issues.append(f"输出过多（当前 {d}，需要 2）")
+
+        # 支援: 必须是 2
+        if s < 2:
+            score -= 35 * (2 - s)
+            is_valid = False
+            issues.append(f"支援不足（当前 {s}，需要 2）")
+        elif s > 2:
+            score -= 20 * (s - 2)
+            is_valid = False
+            issues.append(f"支援过多（当前 {s}，需要 2）")
+
+        return max(0.0, score), is_valid, issues
 
     def _score_counter_coverage(self, my_ids: list[str], enemy_ids: list[str]) -> float:
         """评分克制覆盖（0-100）。
@@ -399,42 +441,146 @@ class CompositionScorer:
 
         return "; ".join(parts) if parts else ""
 
-    def _recommend_swaps(self, my_ids: list[str], enemy_ids: list[str]) -> list[dict]:
+    def _recommend_swaps(self, my_ids: list[str], enemy_ids: list[str],
+                         balance_issues: list[str] | None = None,
+                         my_roles: dict[str, int] | None = None) -> list[dict]:
         """推荐换人。
 
-        策略:
-          1. 找出我方被敌方克制的英雄 → 优先换
-          2. 对每个待换位，找最能克制敌方且符合我方体系的英雄
+        策略（按优先级）:
+          1. 角色不合规 → 优先修角色分布（1-2-2 是前提）
+          2. 找出我方被敌方克制的英雄 → 同角色替换
+          3. 无人克制的敌方 → 补克制位
         """
-        recommendations = []
-
-        threats = self._find_threats(my_ids, enemy_ids)
+        recommendations: list[dict] = []
         my_systems = self._count_systems(my_ids)
         dominant_system = max(my_systems, key=my_systems.get) if my_systems else None
 
+        roles = my_roles or self._count_roles(my_ids)
+        t, d, s = roles["tank"], roles["damage"], roles["support"]
+
+        # ── 优先级 1: 修复不合规的角色分布 ──
+        if balance_issues:
+            # 坦克过多 → 换掉一个坦克
+            if t > 1:
+                # 找最应该被换掉的坦克：被敌方克制最多的
+                tanks_in_team = [hid for hid in my_ids
+                                 if self._heroes.get(hid) and self._heroes[hid].role == "tank"]
+                worst_tank = tanks_in_team[0]
+                worst_threats = 0
+                for tid in tanks_in_team:
+                    hero = self._heroes.get(tid)
+                    threat_count = sum(1 for eid in enemy_ids if hero and tid in hero.countered_by)
+                    if threat_count >= worst_threats:
+                        worst_threats = threat_count
+                        worst_tank = tid
+
+                # 推荐改成什么？看缺少什么角色
+                needed_role = None
+                if d < 2:
+                    needed_role = "damage"
+                elif s < 2:
+                    needed_role = "support"
+
+                if needed_role:
+                    candidates = []
+                    for hid, hero in self._heroes.items():
+                        if hid in my_ids:
+                            continue
+                        if hero.role != needed_role:
+                            continue
+                        score = 0.0
+                        for eid in enemy_ids:
+                            if eid in hero.counters:
+                                score += 25
+                        if dominant_system and dominant_system in hero.systems:
+                            score += 20
+                        if score > 0:
+                            candidates.append((hid, score))
+                    candidates.sort(key=lambda x: x[1], reverse=True)
+                    if candidates:
+                        best_id, best_score = candidates[0]
+                        role_label = ROLE_NAMES.get(needed_role, needed_role)
+                        recommendations.append({
+                            "swap_out": worst_tank,
+                            "swap_in": best_id,
+                            "score": round(best_score),
+                            "reason": f"阵容需要{role_label}（当前 {t}-{d}-{s}，标准 1-2-2），替换多余坦克",
+                        })
+
+            # 支援不足 → 建议补辅助
+            if s < 2 and not any(r["swap_in"] for r in recommendations if
+                                self._heroes.get(r.get("swap_in", "")) and
+                                self._heroes[r["swap_in"]].role == "support"):
+                # 找最弱的输出或多余坦克换辅助
+                weak_link = None
+                if d > 2:
+                    for hid in my_ids:
+                        if self._heroes.get(hid) and self._heroes[hid].role == "damage":
+                            weak_link = hid
+                            break
+                if not weak_link and t > 1:
+                    for hid in my_ids:
+                        if self._heroes.get(hid) and self._heroes[hid].role == "tank" and hid not in [r.get("swap_out") for r in recommendations]:
+                            weak_link = hid
+                            break
+
+                if weak_link:
+                    candidates = []
+                    for hid, hero in self._heroes.items():
+                        if hid in my_ids:
+                            continue
+                        if hero.role != "support":
+                            continue
+                        score = 0.0
+                        if dominant_system and dominant_system in hero.systems:
+                            score += 25
+                        for eid in enemy_ids:
+                            if eid in hero.counters:
+                                score += 15
+                        # 能保住被克制的队友加分
+                        threats = self._find_threats(my_ids, enemy_ids)
+                        for tid in threats:
+                            t_hero = self._heroes.get(tid)
+                            if t_hero and tid in hero.counters:  # actually countered_by protection
+                                pass  # healers don't directly counter
+                        if score > 10:
+                            candidates.append((hid, score))
+                    candidates.sort(key=lambda x: x[1], reverse=True)
+                    if candidates:
+                        best_id, best_score = candidates[0]
+                        recommendations.append({
+                            "swap_out": weak_link,
+                            "swap_in": best_id,
+                            "score": round(best_score),
+                            "reason": f"需要双支援（当前 {t}-{d}-{s}，标准 1-2-2），补充治疗",
+                        })
+
+        # ── 优先级 2: 克制优化（仅在不破坏角色分布前提下）──
+        threats = self._find_threats(my_ids, enemy_ids)
+
         for swap_out_id in threats:
+            # 跳过已在推荐中要换掉的
+            if swap_out_id in [r["swap_out"] for r in recommendations]:
+                continue
+
             swap_out = self._heroes.get(swap_out_id)
             if not swap_out:
                 continue
 
-            # 候选人评分
             candidates = []
             for hid, hero in self._heroes.items():
-                # 跳过已在阵中的
-                if hid in my_ids:
+                if hid in my_ids or hid in [r["swap_in"] for r in recommendations]:
                     continue
-                # 同角色优先
                 if hero.role != swap_out.role:
                     continue
 
-                # 评分: 克制敌方 + 体系契合
                 score = 0.0
                 for eid in enemy_ids:
                     if eid in hero.counters:
-                        score += 25  # 每个克制的敌方 +25
+                        score += 25
                 if dominant_system and dominant_system in hero.systems:
-                    score += 25  # 体系契合 +25
-                score += (4 - hero.difficulty) * 5  # 难度低 +分（容易上手）
+                    score += 20
+                score += (4 - hero.difficulty) * 5
 
                 if score > 0:
                     candidates.append((hid, score))
@@ -449,14 +595,15 @@ class CompositionScorer:
                     "reason": self._generate_swap_reason(swap_out_id, best_id, enemy_ids),
                 })
 
-        # 如果没找到威胁，看看能不能优化 uncountered enemies
+        # ── 优先级 3: 应对无人克制的敌方 ──
         uncountered = self._find_uncountered(my_ids, enemy_ids)
-        if not recommendations and uncountered:
-            # 找对最多 uncountered 敌人有效的英雄
-            for eid in uncountered[:2]:  # 最多处理 2 个
+        if len(recommendations) < 3 and uncountered:
+            for eid in uncountered[:2]:
+                if len(recommendations) >= 3:
+                    break
                 candidates = []
                 for hid, hero in self._heroes.items():
-                    if hid in my_ids:
+                    if hid in my_ids or hid in [r["swap_in"] for r in recommendations]:
                         continue
                     if eid in hero.counters:
                         score = 25.0
@@ -467,10 +614,13 @@ class CompositionScorer:
                 if candidates:
                     candidates.sort(key=lambda x: x[1], reverse=True)
                     best_id, best_score = candidates[0]
-                    # 建议替换谁？替换 role 相同且没有被强烈需要的
+                    best_role = self._heroes.get(best_id)
+                    best_role_name = best_role.role if best_role else ""
                     for mid in my_ids:
+                        if mid in [r["swap_out"] for r in recommendations]:
+                            continue
                         mid_hero = self._heroes.get(mid)
-                        if mid_hero and mid_hero.role == self._heroes.get(best_id, HeroInfo(id="", name_cn="", name_en="", role="", systems=[], difficulty=3, counters=[], countered_by=[])).role:
+                        if mid_hero and mid_hero.role == best_role_name:
                             recommendations.append({
                                 "swap_out": mid,
                                 "swap_in": best_id,
@@ -498,7 +648,11 @@ class CompositionScorer:
         return f"{in_name}体系更契合当前阵容"
 
     def _overall(self, result: CompositionResult) -> float:
-        """计算综合评分（加权平均，上限 100）。"""
+        """计算综合评分（加权平均 + 合规惩罚，上限 100）。
+
+        不合规阵容（非 1-2-2）乘以 0.65 惩罚系数，
+        因为角色分布是阵容有效性的前提。
+        """
         if result.enemy_team:
             score = (
                 result.synergy_score * 0.30
@@ -510,4 +664,9 @@ class CompositionScorer:
                 result.synergy_score * 0.55
                 + result.balance_score * 0.45
             )
+
+        # 不合规阵容惩罚
+        if not result.is_valid_1_2_2:
+            score *= 0.65
+
         return min(100.0, score)
